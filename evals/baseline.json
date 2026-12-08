@@ -1,0 +1,8 @@
+{
+  "_note": "Minimum scores. null = not set yet: run `python -m evals.run --update-baseline` once with a real API key.",
+  "tolerance": 0.03,
+  "intent_accuracy": null,
+  "amount_accuracy": null,
+  "split_accuracy": null,
+  "ambiguous_not_saved": null
+}
