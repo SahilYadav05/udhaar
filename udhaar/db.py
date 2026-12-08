@@ -17,7 +17,9 @@ def make_pool(database_url: str, max_size: int = 5) -> ConnectionPool:
         database_url,
         min_size=1,
         max_size=max_size,
-        kwargs={"row_factory": dict_row},
+        # autocommit: transactions are opened explicitly with conn.transaction(),
+        # so it is always visible in the code where one starts and ends.
+        kwargs={"row_factory": dict_row, "autocommit": True},
         open=True,
     )
     pool.wait(timeout=30)

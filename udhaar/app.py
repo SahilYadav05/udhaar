@@ -18,8 +18,12 @@ from typing import Any
 from fastapi import FastAPI, Header, HTTPException, Request
 from psycopg_pool import ConnectionPool
 
-from udhaar import jobs
+from udhaar import jobs, repo
+from udhaar.bot import Bot
 from udhaar.config import get_settings
+from udhaar.extractor import Extractor
+from udhaar.llm import GeminiLLM
+from udhaar.telegram import TelegramClient
 
 log = logging.getLogger(__name__)
 
@@ -42,6 +46,8 @@ def build_services() -> Services:
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
+    # httpx logs every request URL at INFO, and Telegram URLs contain the bot token.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     settings = get_settings()
     if not settings.database_url:
         raise RuntimeError("DATABASE_URL is not set")
@@ -59,14 +65,31 @@ def build_services() -> Services:
         webhook_secret=settings.telegram_webhook_secret,
         store_update=store_update,
         pool=pool,
-        job_handlers=_job_handlers(),
+        job_handlers=job_handlers(make_bot(settings)),
         run_worker=settings.run_worker_in_process,
     )
 
 
-def _job_handlers() -> dict[str, jobs.Handler]:
+def make_bot(settings) -> Bot:
+    if not settings.telegram_bot_token:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN is not set")
+    if not settings.gemini_api_key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+    extractor = Extractor(
+        GeminiLLM(settings.gemini_api_key),
+        light_model=settings.light_model,
+        strong_model=settings.strong_model,
+        min_confidence=settings.escalate_below_confidence,
+    )
+    return Bot(TelegramClient(settings.telegram_bot_token), extractor)
+
+
+def job_handlers(bot: Bot) -> dict[str, jobs.Handler]:
     def process_update(conn, payload):
-        log.info("processing update %s", payload["update_id"])
+        update = repo.load_update(conn, payload["update_id"])
+        if update is None:
+            raise jobs.PermanentError(f"update {payload['update_id']} not found")
+        bot.handle(conn, update)
 
     return {jobs.PROCESS_UPDATE: process_update}
 
