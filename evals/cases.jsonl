@@ -1,0 +1,58 @@
+{"id": "en-01", "tags": ["english", "equal"], "text": "I paid 600 for dinner, split between me, Rahul and Aman", "expected": {"intent": "add_expense", "amount": 600, "payer": "Sahil", "split": {"Sahil": 200, "Rahul Sharma": 200, "Aman": 200}}}
+{"id": "en-02", "tags": ["english", "everyone"], "text": "Paid 1200 for the cab to the airport, split with everyone", "expected": {"intent": "add_expense", "amount": 1200, "payer": "Sahil", "split": {"Sahil": 200, "Rahul Sharma": 200, "Aman": 200, "Priya": 200, "Rohit": 200, "Neha": 200}}}
+{"id": "en-03", "tags": ["english", "equal", "other-payer"], "text": "Rahul paid 900 for groceries for him, Priya and me", "expected": {"intent": "add_expense", "amount": 900, "payer": "Rahul Sharma", "split": {"Rahul Sharma": 300, "Priya": 300, "Sahil": 300}}}
+{"id": "en-04", "tags": ["english", "settle"], "text": "Aman paid me back 500", "expected": {"intent": "settle_up", "amount": 500, "payer": "Aman", "split": {"Sahil": 500}}}
+{"id": "en-05", "tags": ["english", "query"], "text": "who owes what?", "expected": {"intent": "query_balance"}}
+{"id": "en-06", "tags": ["english", "undo"], "text": "undo the last one, typo", "expected": {"intent": "undo"}}
+{"id": "en-07", "tags": ["english", "equal", "other-payer"], "text": "Neha paid 750 for movie tickets for her, Rohit and Priya", "expected": {"intent": "add_expense", "amount": 750, "payer": "Neha", "split": {"Neha": 250, "Rohit": 250, "Priya": 250}}}
+{"id": "en-08", "tags": ["english", "paid-for-other"], "text": "I covered Rohit's lunch, 180", "expected": {"intent": "add_expense", "amount": 180, "payer": "Sahil", "split": {"Rohit": 180}}}
+{"id": "en-09", "tags": ["english", "percent", "uneven"], "text": "spent 1000 on decorations, Priya owes 40% and I owe the rest", "expected": {"intent": "add_expense", "amount": 1000, "payer": "Sahil", "split": {"Priya": 400, "Sahil": 600}}}
+{"id": "en-10", "tags": ["english", "other"], "text": "lets plan the goa trip next month", "expected": {"intent": "other"}}
+{"id": "en-11", "tags": ["english", "other", "future"], "text": "maybe I'll pay 500 for the tickets tomorrow", "expected": {"intent": "other"}}
+{"id": "hi-01", "tags": ["hinglish", "equal"], "text": "maine 450 diye pizza ke, me + Rahul + Aman", "expected": {"intent": "add_expense", "amount": 450, "payer": "Sahil", "split": {"Sahil": 150, "Rahul Sharma": 150, "Aman": 150}}}
+{"id": "hi-02", "tags": ["hinglish", "alias", "everyone"], "text": "RK ne cab ka 300 pay kiya sabke liye", "expected": {"intent": "add_expense", "amount": 300, "payer": "Rahul Sharma", "split": {"Sahil": 50, "Rahul Sharma": 50, "Aman": 50, "Priya": 50, "Rohit": 50, "Neha": 50}}}
+{"id": "hi-03", "tags": ["hinglish", "exact", "uneven"], "text": "dinner 1200, Aman ka 500 baaki me aur Rahul", "expected": {"intent": "add_expense", "amount": 1200, "payer": "Sahil", "split": {"Aman": 500, "Sahil": 350, "Rahul Sharma": 350}}}
+{"id": "hi-04", "tags": ["hinglish", "settle"], "text": "Aman ne mujhe 250 de diye", "expected": {"intent": "settle_up", "amount": 250, "payer": "Aman", "split": {"Sahil": 250}}}
+{"id": "hi-05", "tags": ["hinglish", "query"], "text": "hisaab batao bhai", "expected": {"intent": "query_balance"}}
+{"id": "hi-06", "tags": ["hinglish", "undo"], "text": "galat likh diya, last wala hata do", "expected": {"intent": "undo"}}
+{"id": "hi-07", "tags": ["hinglish", "other"], "text": "kal movie chalein?", "expected": {"intent": "other"}}
+{"id": "hi-08", "tags": ["hinglish", "equal"], "text": "maine chai aur samosa ke 120 diye, mere aur Priya ke", "expected": {"intent": "add_expense", "amount": 120, "payer": "Sahil", "split": {"Sahil": 60, "Priya": 60}}}
+{"id": "hi-09", "tags": ["hinglish", "everyone", "k-notation"], "text": "Priya ne 1.5k diye hotel ke, sab mein barabar", "expected": {"intent": "add_expense", "amount": 1500, "payer": "Priya", "split": {"Sahil": 250, "Rahul Sharma": 250, "Aman": 250, "Priya": 250, "Rohit": 250, "Neha": 250}}}
+{"id": "hi-10", "tags": ["hinglish", "other-payer"], "text": "Rohit ne 800 ka petrol dalwaya, Rohit aur Neha ke liye", "expected": {"intent": "add_expense", "amount": 800, "payer": "Rohit", "split": {"Rohit": 400, "Neha": 400}}}
+{"id": "hi-11", "tags": ["hinglish", "paid-for-other"], "text": "maine Rahul ke liye 200 ka recharge karwaya", "expected": {"intent": "add_expense", "amount": 200, "payer": "Sahil", "split": {"Rahul Sharma": 200}}}
+{"id": "hi-12", "tags": ["hinglish", "query"], "text": "mujhe kitna dena hai?", "expected": {"intent": "query_balance"}}
+{"id": "hi-13", "tags": ["hinglish", "settle"], "text": "Neha ko 300 lauta diye maine", "expected": {"intent": "settle_up", "amount": 300, "payer": "Sahil", "split": {"Neha": 300}}}
+{"id": "hi-14", "tags": ["hinglish", "number-words"], "text": "paanch sau ka khana, mai aur Aman, maine diye", "expected": {"intent": "add_expense", "amount": 500, "payer": "Sahil", "split": {"Sahil": 250, "Aman": 250}}}
+{"id": "hi-15", "tags": ["hinglish", "alias", "rounding"], "text": "rahul bhai ne 640 diye drinks ke, unke, mere aur Rohit ke", "expected": {"intent": "add_expense", "amount": 640, "payer": "Rahul Sharma", "split": {"Rahul Sharma": 213.34, "Sahil": 213.33, "Rohit": 213.33}}}
+{"id": "hi-16", "tags": ["hinglish", "shares", "uneven"], "text": "groceries 900 maine liye, Rahul ne double liya, baaki me aur Aman barabar", "expected": {"intent": "add_expense", "amount": 900, "payer": "Sahil", "split": {"Rahul Sharma": 450, "Sahil": 225, "Aman": 225}}}
+{"id": "hi-17", "tags": ["hinglish", "equal", "punctuation"], "text": "pizza 450/- maine pay kiya me rahul aman", "expected": {"intent": "add_expense", "amount": 450, "payer": "Sahil", "split": {"Sahil": 150, "Rahul Sharma": 150, "Aman": 150}}}
+{"id": "hi-18", "tags": ["hinglish", "percent", "uneven"], "text": "maine 2000 diye trip ke liye, Priya 50%, baaki 50% mera", "expected": {"intent": "add_expense", "amount": 2000, "payer": "Sahil", "split": {"Priya": 1000, "Sahil": 1000}}}
+{"id": "hi-19", "tags": ["hinglish", "other"], "text": "bhai aaj party kisne di thi?", "expected": {"intent": "other"}}
+{"id": "hi-20", "tags": ["hinglish", "settle", "third-party"], "text": "Aman ne Priya ko 400 de diye", "expected": {"intent": "settle_up", "amount": 400, "payer": "Aman", "split": {"Priya": 400}}}
+{"id": "hi-21", "tags": ["hinglish", "number-words"], "text": "maine dhai sau diye auto ke, me aur Neha", "expected": {"intent": "add_expense", "amount": 250, "payer": "Sahil", "split": {"Sahil": 125, "Neha": 125}}}
+{"id": "hi-22", "tags": ["hinglish", "alias", "exact", "uneven"], "text": "RK ne 1200 diye, 700 uska aur 500 mera", "expected": {"intent": "add_expense", "amount": 1200, "payer": "Rahul Sharma", "split": {"Rahul Sharma": 700, "Sahil": 500}}}
+{"id": "hi-23", "tags": ["hinglish", "alias"], "text": "pri ne 360 diye coffee ke, pri, neha aur mere", "expected": {"intent": "add_expense", "amount": 360, "payer": "Priya", "split": {"Priya": 120, "Neha": 120, "Sahil": 120}}}
+{"id": "hi-24", "tags": ["hinglish", "undo"], "text": "arre woh 500 wala galti se daal diya, delete karo", "expected": {"intent": "undo"}}
+{"id": "ty-01", "tags": ["typo", "hinglish"], "text": "mainee 360 diyee pizaa ke me rahl aman", "expected": {"intent": "add_expense", "amount": 360, "payer": "Sahil", "split": {"Sahil": 120, "Rahul Sharma": 120, "Aman": 120}}}
+{"id": "ty-02", "tags": ["typo", "english"], "text": "payed 240 for icecream me n priya", "expected": {"intent": "add_expense", "amount": 240, "payer": "Sahil", "split": {"Sahil": 120, "Priya": 120}}}
+{"id": "ty-03", "tags": ["typo", "everyone"], "text": "Amn ne 600 diye cab ke sabke liye", "expected": {"intent": "add_expense", "amount": 600, "payer": "Aman", "split": {"Sahil": 100, "Rahul Sharma": 100, "Aman": 100, "Priya": 100, "Rohit": 100, "Neha": 100}}}
+{"id": "ty-04", "tags": ["typo", "query"], "text": "hisab bta do", "expected": {"intent": "query_balance"}}
+{"id": "ty-05", "tags": ["typo", "undo"], "text": "undo pls", "expected": {"intent": "undo"}}
+{"id": "dv-01", "tags": ["devanagari", "equal"], "text": "मैंने 600 रुपये दिए खाने के, मैं, राहुल और अमन", "expected": {"intent": "add_expense", "amount": 600, "payer": "Sahil", "split": {"Sahil": 200, "Rahul Sharma": 200, "Aman": 200}}}
+{"id": "dv-02", "tags": ["devanagari", "everyone"], "text": "राहुल ने 300 दिए ऑटो के, सबके लिए", "expected": {"intent": "add_expense", "amount": 300, "payer": "Rahul Sharma", "split": {"Sahil": 50, "Rahul Sharma": 50, "Aman": 50, "Priya": 50, "Rohit": 50, "Neha": 50}}}
+{"id": "dv-03", "tags": ["devanagari", "query"], "text": "मेरा हिसाब बताओ", "expected": {"intent": "query_balance"}}
+{"id": "dv-04", "tags": ["devanagari", "settle"], "text": "अमन ने मुझे 200 वापस दिए", "expected": {"intent": "settle_up", "amount": 200, "payer": "Aman", "split": {"Sahil": 200}}}
+{"id": "dv-05", "tags": ["devanagari", "devanagari-digits"], "text": "मैंने ४०० दिए नाश्ते के, मैं और प्रिया", "expected": {"intent": "add_expense", "amount": 400, "payer": "Sahil", "split": {"Sahil": 200, "Priya": 200}}}
+{"id": "dv-06", "tags": ["devanagari", "other"], "text": "कल मिलते हैं", "expected": {"intent": "other"}}
+{"id": "dv-07", "tags": ["devanagari", "undo"], "text": "पिछली एंट्री गलत है, हटा दो", "expected": {"intent": "undo"}}
+{"id": "un-01", "tags": ["exact", "uneven", "other-payer"], "text": "Hotel 3000: Rahul 1000, Aman 1000, mera 1000. Priya ne pay kiya", "expected": {"intent": "add_expense", "amount": 3000, "payer": "Priya", "split": {"Rahul Sharma": 1000, "Aman": 1000, "Sahil": 1000}}}
+{"id": "un-02", "tags": ["percent", "uneven"], "text": "groceries 1000, I paid, split 60-40 between me and Neha", "expected": {"intent": "add_expense", "amount": 1000, "payer": "Sahil", "split": {"Sahil": 600, "Neha": 400}}}
+{"id": "un-03", "tags": ["shares", "uneven", "rounding"], "text": "cab 500 maine diye, Rohit ne 2 baar ride li toh uska double, me aur Rohit", "expected": {"intent": "add_expense", "amount": 500, "payer": "Sahil", "split": {"Rohit": 333.33, "Sahil": 166.67}}}
+{"id": "un-04", "tags": ["exact", "uneven", "other-payer"], "text": "Neha paid 1500 for 3 of us: Neha, Priya, me. Priya's share is 700", "expected": {"intent": "add_expense", "amount": 1500, "payer": "Neha", "split": {"Priya": 700, "Neha": 400, "Sahil": 400}}}
+{"id": "am-01", "tags": ["ambiguous"], "text": "450 pizza", "expect_unsure": true}
+{"id": "am-02", "tags": ["ambiguous"], "text": "Rahul 200", "expect_unsure": true}
+{"id": "am-03", "tags": ["ambiguous"], "text": "kisi ne 300 diye the shayad, yaad nahi", "expect_unsure": true}
+{"id": "am-04", "tags": ["ambiguous"], "text": "uska 500 hai", "expect_unsure": true}
+{"id": "rc-01", "tags": ["receipt"], "image": "receipts/pizza.png", "caption": "me + Rahul + Aman", "expected": {"intent": "add_expense", "amount": 958, "payer": "Sahil", "split": {"Sahil": 319.34, "Rahul Sharma": 319.33, "Aman": 319.33}}}
+{"id": "rc-02", "tags": ["receipt"], "image": "receipts/grocery.png", "caption": "Priya ne pay kiya, sab mein barabar", "expected": {"intent": "add_expense", "amount": 1245.5, "payer": "Priya", "split": {"Sahil": 207.59, "Rahul Sharma": 207.59, "Aman": 207.58, "Priya": 207.58, "Rohit": 207.58, "Neha": 207.58}}}
+{"id": "rc-03", "tags": ["receipt", "no-caption"], "image": "receipts/cafe.png", "caption": null, "expected": {"intent": "add_expense", "amount": 420, "payer": "Sahil", "split": {"Sahil": 70, "Rahul Sharma": 70, "Aman": 70, "Priya": 70, "Rohit": 70, "Neha": 70}}}
